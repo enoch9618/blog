@@ -1,0 +1,11 @@
+{{- /* 站点图标：直接使用 static/favicons/ 下的一套图标 */}}
+{{- $colors := (site.Params.brand | default dict).themeColor | default dict }}
+{{- $light := $colors.light | default "#f7f5ef" }}
+{{- $dark := $colors.dark | default "#1c1b19" }}
+<link rel="icon" href="{{ "favicons/favicon.ico" | relURL }}" sizes="32x32">
+<link rel="icon" href="{{ "favicons/favicon-32x32.png" | relURL }}" type="image/png" sizes="32x32">
+<link rel="icon" href="{{ "favicons/favicon-16x16.png" | relURL }}" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="{{ "favicons/apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+<meta name="theme-color" content="{{ $light }}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{{ $dark }}" media="(prefers-color-scheme: dark)">

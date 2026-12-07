@@ -1,0 +1,4 @@
+dateShort = "2006-01-02"
+
+[postTotal]
+other = "共 {{ .Count }} 篇"

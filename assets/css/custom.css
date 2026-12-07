@@ -1,0 +1,244 @@
+/* =========================================
+   Enoch 博客 · 暖白纸张风（覆盖 Icy 默认配色与字体）
+   ========================================= */
+
+:root {
+  /* 品牌强调色（自动派生 hover / soft / line 等衍生色） */
+  --accent: #8c2d19;
+  --accent-dark: #c96b52;
+
+  /* 暖白纸张灰阶 */
+  --paper: #f7f5ef;      /* 页面底色 */
+  --gray-50: #f0ede5;    /* 表面 / 代码底 */
+  --gray-100: #e0ddd5;   /* 分隔线 */
+  --gray-400: #a49f96;   /* 弱文字 */
+  --gray-500: #8a8a8a;   /* 次要文字 */
+  --gray-700: #2e2e2e;   /* 正文 */
+  --gray-900: #2e2e2e;   /* 标题 */
+
+  /* 夜间暖灰 */
+  --night-950: #1c1b19;
+  --night-900: #24231f;
+  --night-800: #33312d;
+  --night-500: #8a8a8a;
+  --night-400: #a6a29b;
+  --night-200: #e6e3dc;
+  --night-50: #efece4;
+
+  /* 全站宋体（Icy 的 --font-sans 即正文/标题字体） */
+  --font-sans: Georgia, "Times New Roman", "Noto Serif SC",
+    "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas,
+    "Noto Sans Mono", monospace;
+}
+
+/* 首页名字：Palatino 英文饱满微粗版 */
+.author-name {
+  font-family: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.author-bio {
+  letter-spacing: 0.08em;
+}
+
+/* 页头 logo：图片替代站点名（纯黑，hover 变暗红，暗色反白） */
+.site-name {
+  width: 180px;
+  height: 60px;
+  font-size: 0;
+  background: url('/images/logo.png') left center / contain no-repeat;
+  filter: brightness(0);
+  transition: filter 0.3s ease;
+}
+.site-name:hover {
+  filter: brightness(0) invert(18%) sepia(48%) saturate(1800%)
+    hue-rotate(345deg) brightness(85%) contrast(95%);
+}
+:root[data-color-scheme="dark"] .site-name {
+  filter: brightness(0) invert(1);
+}
+:root[data-color-scheme="dark"] .site-name:hover {
+  filter: brightness(0) invert(1) sepia(48%) saturate(1800%)
+    hue-rotate(345deg) brightness(85%) contrast(95%);
+}
+
+/* 首页：占满一屏、内容垂直居中（无文章列表、无滚动） */
+main:has(> .home-profile) {
+  padding-block: 0;
+  align-content: center;
+}
+.home-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-4);
+  margin-block: 0;
+}
+.home-profile .author-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-float);
+}
+.home-profile .author-text {
+  display: grid;
+  justify-items: center;
+}
+
+/* 文章列表：日期在前，紧接标题，排版更宽松 */
+.entry-list {
+  margin-block: 0;
+}
+.entry {
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+}
+.entry-title {
+  flex: 0 1 auto;
+  font-size: 1.125rem;
+  line-height: var(--leading-snug);
+}
+.entry-date {
+  order: -1;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.year-group + .year-group {
+  margin-block-start: var(--space-7);
+}
+.year-heading {
+  margin-block-end: var(--space-4);
+}
+.page-heading {
+  margin-block-end: var(--space-7);
+}
+
+/* 正文：更接近原博客的宽松节奏 */
+.prose {
+  letter-spacing: 0.05em;
+}
+
+/* 正文图片：轻微暖色滤镜 + 柔和投影，融入纸张 */
+.prose .media-frame {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+.prose .media-frame img {
+  filter: grayscale(4%) sepia(5%);
+  transition: filter 0.2s ease;
+}
+.prose .media-frame:hover img {
+  filter: grayscale(0) sepia(0);
+}
+
+/* =========================================
+   兼容层：为站点内自定义组件（经文、简谱、spoiler 等）保留旧变量名
+   ========================================= */
+:root {
+  --theme: #f7f5ef;
+  --entry: #f7f5ef;
+  --primary: #2e2e2e;
+  --secondary: #8a8a8a;
+  --content: #2e2e2e;
+  --border: #e0ddd5;
+  --tertiary: #e0ddd5;
+  --code-block-bg: #f0ede5;
+  --code-bg: #f0ede5;
+
+  --brand-accent: #8c2d19;
+  --brand-accent-hover: #a83226;
+  --brand-accent-active: #8c2d19;
+  --brand-accent-soft: rgba(140, 45, 25, 0.08);
+  --accent-blue: #0284c7;
+  --overlay-bg: rgba(0, 0, 0, 0.55);
+
+  --font-serif: Georgia, "Times New Roman", "Noto Serif SC",
+    "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-serif-en: "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
+
+  --radius-none: 0;
+  --radius-focus: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --space-3xs: 3px;
+  --space-2xs: 4px;
+  --space-xs: 6px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 22px;
+  --space-2xl: 24px;
+  --space-3xl: 40px;
+
+  --section-sm: 1rem;
+  --section-md: 1.5rem;
+  --section-lg: 2rem;
+  --section-xl: 2.5rem;
+  --section-2xl: 3rem;
+
+  --fs-0: 0;
+  --fs-2xs: 0.75rem;
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.875rem;
+  --fs-meta: 0.95rem;
+  --fs-nav: 1rem;
+  --fs-body: 1.05rem;
+  --fs-title: 1.1rem;
+  --fs-md: 1.15rem;
+  --fs-lg: 1.3rem;
+  --fs-xl: 1.55rem;
+  --fs-hero: 2.4rem;
+
+  --lh-body: 1.9;
+  --lh-relaxed: 2;
+  --lh-tight: 1.5;
+
+  --ls-tight: 0.02em;
+  --ls-normal: 0.05em;
+  --ls-loose: 0.06em;
+  --ls-wide: 0.08em;
+
+  --shadow-text-soft: 0.3px 0.3px 0 rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-modal: 0 12px 40px rgba(0, 0, 0, 0.2);
+
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+  --transition-slow: 0.3s ease;
+
+  --content-max: 820px;
+  --toc-gap: 40px;
+  --toc-top: 270px;
+  --logo-width: 180px;
+  --logo-height: 60px;
+}
+
+:root[data-color-scheme="dark"] {
+  --theme: #1c1b19;
+  --entry: #1c1b19;
+  --primary: #e6e3dc;
+  --secondary: #8a8a8a;
+  --content: #e6e3dc;
+  --border: #33312d;
+  --tertiary: #33312d;
+  --code-block-bg: #24231f;
+  --code-bg: #24231f;
+
+  --brand-accent: #c96b52;
+  --brand-accent-hover: #d98b70;
+  --brand-accent-active: #c96b52;
+  --brand-accent-soft: rgba(201, 107, 82, 0.14);
+  --overlay-bg: rgba(0, 0, 0, 0.7);
+
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 12px 40px rgba(0, 0, 0, 0.6);
+}

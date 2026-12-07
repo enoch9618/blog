@@ -1,8 +1,0 @@
-{{- /* music — 单曲播放器，封面即播放按钮 */}}
-{{- $src := .Get "src" }}{{ if not $src }}{{ errorf "music: src 不能为空：%s" .Position }}{{ end }}
-{{- partial "audio-player.html" (dict
-  "page" .Page
-  "track" (dict "src" $src "title" (.Get "title") "artist" (.Get "artist") "cover" (.Get "cover") "original" (.Get "original") "date" (.Get "date") "device" (.Get "device"))
-  "variant" "single"
-  "label" "music"
-) }}

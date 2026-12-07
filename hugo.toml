@@ -1,83 +1,85 @@
-baseURL = "https://hugujun.com/"
-title = "Enoch"
-theme = "PaperMod"
+baseURL = 'https://hugujun.com/'
+title = 'Enoch'
+theme = 'hugo-theme-icy'
 
-defaultContentLanguage = "zh"
-languageCode = "zh-cn"
+defaultContentLanguage = 'zh-cn'
 hasCJKLanguage = true
-
-[pagination]
-  pagerSize = 10
+mainSections = ['posts']
 
 enableRobotsTXT = true
 enableEmoji = true
 
+[pagination]
+  pagerSize = 10
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+  [markup.goldmark.parser.attribute]
+    block = true
+[markup.goldmark.extensions.cjk]
+  enable = true
+  eastAsianLineBreaks = true
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.highlight]
+  noClasses = false
+
 [params]
-  author = ["Enoch"]
-  description = "这是我的个人博客"
-  env = "production"
-  DateFormat = "2006-01-02"
+  description = '这是我的个人博客'
 
-  defaultTheme = "auto"
-  disableThemeToggle = true        # 合并到这里
+  [params.author]
+    name = 'Enoch'
+    avatar = 'images/avatar.jpg'
+    bio = '我的泉源都在你里面'
 
-  ShowReadingTime = false
-  ShowWordCount = false
-  ShowShareButtons = false
-  ShowPostNavLinks = true
-  ShowBreadCrumbs = false
-  ShowCodeCopyButtons = false
-  ShowRssButtonInSectionTermList = true
-  ShowToc = true
-  TocOpen = true
-  hideSummary = true
-  disableSpecial1stPost = true
+  [params.home]
+    intro = true
+    recentCount = 8
+
+  [params.article]
+    toc = true
+    tocMinHeadings = 2
+    tocMaxLevel = 3
+    readingTime = true
+    wordCount = true
+    cover = true
+    imageViewer = true
+
+  [params.style]
+    accent = '#8c2d19'
+    accentDark = '#c96b52'
+
+  [params.fonts]
+    sans = 'Georgia, "Times New Roman", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif'
+    mono = 'ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Noto Sans Mono", monospace'
+
+  [params.footer]
+    copyright = true
+    poweredBy = false
+
+  [params.search]
+    page = '/search'
+    maxResults = 20
 
   [params.speculationRules]
     enable = true
-    action = "prefetch"
-    eagerness = "moderate"
+    action = 'prefetch'
+    eagerness = 'moderate'
 
-  [params.profileMode]
-    enabled = true
-    title = "Enoch"
-    subtitle = "我的泉源都在你里面"
-    imageUrl = "/images/avatar.jpg"
-    imageWidth = 120
-    imageHeight = 120
+  [params.colorScheme]
+    toggle = true
 
-[[menu.main]]
-  name = "文章"
-  url = "/archives/"
-  weight = 1
+[[menus.main]]
+  name = '文章'
+  pageRef = '/posts'
+  weight = 10
 
-[[menu.main]]
-  name = "关于"
-  url = "/about/"
-  weight = 2
+[[menus.main]]
+  name = '关于'
+  pageRef = '/about'
+  weight = 20
 
-[[menu.main]]
-  name = "圣经"
-  url = "/bible/"
-  weight = 3
-
-[[menu.main]]
-  name = "搜索"
-  url = "/search/"
-  weight = 4
-
-pygmentsUseClasses = true
-
-[markup]
-  [markup.highlight]
-    noClasses = false
-  [markup.goldmark]
-    [markup.goldmark.parser]
-      wrapStandAloneImageWithinParagraph = false
-      [markup.goldmark.parser.attribute]
-        block = true
-    [markup.goldmark.extensions.cjk]
-      enable = true
-      eastAsianLineBreaks = true
-    [markup.goldmark.renderer]
-      unsafe = true
+[[menus.main]]
+  name = '圣经'
+  url = '/bible.html'
+  weight = 30

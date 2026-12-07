@@ -1,24 +1,29 @@
 {{- /*
-  文章图片。
-  - 独占一行的图片（.IsBlock）渲染为 figure：标题(title)优先作图注，否则用 alt；
-    点击在图片查看器中打开（无 JS 时直接打开原图）。
-  - 夹在句中的图片渲染为行内小图。
-  需要 markup.goldmark.parser.wrapStandAloneImageWithinParagraph = false。
+  Markdown images.
+  - Stand-alone images (.IsBlock) render as a figure (media/figure.html); the
+    Markdown title becomes the caption; they open in the image viewer.
+  - Images inside a line of text render as small inline images (1.2em high).
+  Requires markup.goldmark.parser.wrapStandAloneImageWithinParagraph = false.
 */ -}}
-{{- $media := partial "resolve-media.html" (dict "page" .PageInner "src" .Destination "label" "image") }}
+{{- $media := partial "func/resolve-media.html" (dict "page" .PageInner "src" .Destination "label" "image" "position" (printf "in %s" .PageInner.File.Path)) }}
+{{- $article := site.Params.article | default dict }}
 {{- if .IsBlock }}
-  {{- $alt := .PlainText }}
-  {{- $caption := "" }}
-  {{- with .Title }}{{ $caption = . }}{{ else }}{{ $caption = $alt }}{{ end }}
-  {{- $img := partial "img.html" (dict "media" $media "alt" $alt "loading" "lazy") }}
-<figure class="post-figure">
-  <a class="media-frame" href="{{ $media.url }}" data-viewer{{ with $media.width }} data-width="{{ . }}"{{ end }}{{ with $media.height }} data-height="{{ . }}"{{ end }}>{{ $img }}</a>
-  {{- with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
-</figure>
+  {{- /* 图注：优先用 Markdown 标题(title)，否则回退到 alt（本博客历史图片用 alt 描述） */}}
+  {{- $caption := .Title }}
+  {{- if not $caption }}{{ $caption = .PlainText }}{{ end }}
+  {{- partial "media/figure.html" (dict
+    "page" .Page
+    "media" $media
+    "alt" .PlainText
+    "caption" $caption
+    "zoom" (ne $article.imageViewer false)
+    "class" .Attributes.class
+  ) }}
 {{- else }}
+  {{- partial "assets/use.html" (dict "page" .Page "feature" "media") -}}
   <img class="inline-image" src="{{ $media.url }}" alt="{{ .PlainText }}"
     {{- with .Title }} title="{{ . }}"{{ end }}
     {{- with $media.width }} width="{{ . }}"{{ end }}
-    {{- with $media.height }} height="{{ . }}"{{ end }}
-    loading="lazy" decoding="async">
-{{- end }}
+    {{- with $media.height }} height="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}
+{{- /* chomp trailing newline */ -}}

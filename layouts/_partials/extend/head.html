@@ -1,0 +1,6 @@
+{{- /* 站点级自定义样式：暖白纸张风 */}}
+{{- with resources.Get "css/custom.css" }}
+  {{- with . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{- end }}
+{{- end }}
