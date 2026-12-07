@@ -1,4 +1,4 @@
 User-agent: *
-Disallow:
+Disallow: /
 
-Sitemap: https://hugujun.com/sitemap.xml
+Sitemap: http://localhost:1313/sitemap.xml
