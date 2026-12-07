@@ -6,7 +6,4 @@ url: /verse/
 10月了，又进到New Testament 了，读点English Scripture 找一下以前的 feeling [吃瓜]
 
 
-<video controls
-  style="display:block; max-width:960px; max-height:80vh; width:auto; height:auto; margin:0 auto;">
-  <source src="马太福音ESV诵读.mp4" type="video/mp4">
-</video>
+{{< video src="/posts/verse/马太福音ESV诵读.mp4"  title="读马太福音" >}}
