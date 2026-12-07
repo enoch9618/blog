@@ -1,0 +1,34 @@
+{{- /*
+  引用块：
+  - GitHub 风格提示块：> [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION]
+  - 出处行：最后一段以 "——" 或 "— " 开头时，渲染为右对齐的出处。
+*/ -}}
+{{- if eq .Type "alert" }}
+  {{- $type := lower .AlertType }}
+  {{- $title := .AlertTitle }}
+  {{- $body := .Text }}
+  {{- if and $title (not (strings.TrimSpace (string $body))) }}
+    {{- $body = printf "<p>%s</p>" $title | safeHTML }}
+    {{- $title = "" }}
+  {{- end }}
+  {{- if not $title }}
+    {{- $titles := dict "note" "注意" "tip" "提示" "important" "重要" "warning" "警告" "caution" "小心" }}
+    {{- $title = index $titles $type | default (title $type) }}
+  {{- end }}
+<div class="alert" data-alert="{{ $type }}" role="note">
+  <p class="alert-title">{{ $title }}</p>
+  {{ $body }}
+</div>
+{{- else }}
+  {{- $text := .Text | string | strings.TrimSpace }}
+  {{- $m := findRESubmatch `(?s)^(.*)<p>(?:——|—\s)\s*(.+?)</p>$` $text 1 }}
+  {{- if and $m (strings.Contains (index (index $m 0) 2) "<p") }}{{ $m = false }}{{ end }}
+  {{- with $m }}
+<figure class="quote">
+  <blockquote>{{ index (index $m 0) 1 | strings.TrimSpace | safeHTML }}</blockquote>
+  <figcaption class="quote-source">{{ index (index $m 0) 2 | safeHTML }}</figcaption>
+</figure>
+  {{- else }}
+<blockquote>{{ .Text }}</blockquote>
+  {{- end }}
+{{- end }}

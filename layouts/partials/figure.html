@@ -1,0 +1,41 @@
+{{- /*
+  单张图片 figure，供 figure / gallery-item 短代码共用。
+  参数（dict）：page、media、alt、title、caption、link、zoom、align、
+  class、variant（block|tile）、sizes、loading、fetchpriority。
+*/ -}}
+{{- $page := .page }}
+{{- $m := .media }}
+{{- $variant := .variant | default "block" }}
+{{- $align := .align | default "center" }}
+{{- if not (in (slice "center" "left" "right") $align) }}{{ $align = "center" }}{{ end }}
+{{- $zoom := and .zoom (not .link) }}
+{{- $zoomHref := $m.url }}
+{{- $zoomWidth := $m.width }}
+{{- $zoomHeight := $m.height }}
+
+{{- $widths := slice 480 800 1200 1600 }}
+{{- if eq $variant "tile" }}{{ $widths = slice 480 800 }}{{ end }}
+{{- $img := partial "img.html" (dict "media" $m "alt" .alt "sizes" .sizes "widths" $widths "loading" .loading "fetchpriority" .fetchpriority) }}
+
+{{- $captionHTML := "" }}
+{{- with .title }}{{ $captionHTML = printf `<strong class="figure-title">%s</strong>` (. | htmlEscape) }}{{ end }}
+{{- with .caption }}{{ $captionHTML = printf "%s %s" $captionHTML (. | $page.RenderString) }}{{ end }}
+
+{{- $style := "" }}
+{{- if and (eq $variant "tile") $m.width $m.height }}
+  {{- $style = printf "--ratio: %.4f" (div (float $m.width) $m.height) }}
+{{- end }}
+<figure class="figure {{- if eq $variant "tile" }} gallery-item{{ end }} {{- with .class }} {{ . }}{{ end }}"
+  {{- if eq $variant "block" }} data-align="{{ $align }}"{{ end }}
+  {{- with $style }} style="{{ . | safeCSS }}"{{ end }}>
+  {{- if .link }}
+  <a class="media-frame" href="{{ .link }}">{{ $img }}</a>
+  {{- else if $zoom }}
+  <a class="media-frame" href="{{ $zoomHref }}" data-viewer
+    {{- with $zoomWidth }} data-width="{{ . }}"{{ end }}
+    {{- with $zoomHeight }} data-height="{{ . }}"{{ end }}>{{ $img }}</a>
+  {{- else }}
+  <span class="media-frame">{{ $img }}</span>
+  {{- end }}
+  {{- with $captionHTML }}<figcaption>{{ . | safeHTML }}</figcaption>{{ end }}
+</figure>

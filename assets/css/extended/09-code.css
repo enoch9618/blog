@@ -82,35 +82,93 @@
 :root:not([data-theme="dark"]) .chroma .ln,
 :root:not([data-theme="dark"]) .chroma .lnt { color: var(--secondary); }
 
-/* —— 复制按钮：纸张卡片化，常驻可见 —— */
-.copy-code {
-  display: block;
-  position: absolute;
-  top: var(--space-sm);
-  right: var(--space-sm);
-  padding: 2px 10px;
-  font-size: var(--fs-2xs);
-  line-height: 22px;
-  color: var(--secondary);
-  background: var(--entry);
+/* —— 代码块框架：标题栏 + 复制按钮 —— */
+.code-block {
+  overflow: hidden;
+  margin: var(--section-md) 0;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
+  background: var(--code-block-bg);
   box-shadow: var(--shadow-card);
+}
+.code-block .highlight {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 34px;
+  padding: 0 var(--space-md) 0 var(--space-lg);
+  border-bottom: 1px solid var(--border);
+  color: var(--secondary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+.code-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.code-title {
+  color: var(--primary);
+}
+.code-copy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--secondary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-2xs);
   cursor: pointer;
-  user-select: none;
-  opacity: 0.65;
-  transition: opacity var(--transition-fast),
-    color var(--transition-fast),
-    border-color var(--transition-fast),
+  transition: color var(--transition-fast),
     background var(--transition-fast);
 }
-div.highlight:hover .copy-code,
-pre:hover .copy-code {
-  opacity: 1;
+.code-copy:hover {
+  background: var(--border);
+  color: var(--primary);
 }
-.copy-code:hover {
+.code-copy[data-state="copied"] {
   color: var(--brand-accent);
-  border-color: var(--brand-accent);
+}
+.code-copy[data-state="failed"] {
+  color: #d20f39;
+}
+.code-copy-labels {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+.code-copy-label {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 0.5em;
+  transition: opacity 180ms ease, translate 240ms ease;
+}
+.code-copy:not([data-state]) .code-copy-label[data-for="idle"],
+.code-copy[data-state="copied"] .code-copy-label[data-for="copied"],
+.code-copy[data-state="failed"] .code-copy-label[data-for="failed"] {
+  position: relative;
+  display: block;
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 行号 / 高亮行（亮色模式已在上面定义，这里补框架样式） */
+.chroma .hl {
+  display: block;
 }
 
 /* —— 键盘按键 —— */

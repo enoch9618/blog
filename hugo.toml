@@ -26,12 +26,17 @@ enableEmoji = true
   ShowShareButtons = false
   ShowPostNavLinks = true
   ShowBreadCrumbs = false
-  ShowCodeCopyButtons = true
+  ShowCodeCopyButtons = false
   ShowRssButtonInSectionTermList = true
   ShowToc = true
   TocOpen = true
   hideSummary = true
   disableSpecial1stPost = true
+
+  [params.speculationRules]
+    enable = true
+    action = "prefetch"
+    eagerness = "moderate"
 
   [params.profileMode]
     enabled = true
@@ -56,11 +61,23 @@ enableEmoji = true
   url = "/bible/"
   weight = 3
 
+[[menu.main]]
+  name = "搜索"
+  url = "/search/"
+  weight = 4
+
 pygmentsUseClasses = true
 
 [markup]
   [markup.highlight]
     noClasses = false
   [markup.goldmark]
+    [markup.goldmark.parser]
+      wrapStandAloneImageWithinParagraph = false
+      [markup.goldmark.parser.attribute]
+        block = true
+    [markup.goldmark.extensions.cjk]
+      enable = true
+      eastAsianLineBreaks = true
     [markup.goldmark.renderer]
       unsafe = true

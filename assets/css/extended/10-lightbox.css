@@ -1,24 +1,6 @@
 /* =========================================
-   图片题注 + 灯箱 + 阅读进度条
+   图片查看器（灯箱）+ 阅读进度条
    ========================================= */
-
-/* —— 图片题注 —— */
-.post-figure {
-  margin: var(--section-md) auto;
-  text-align: center;
-}
-.post-figure img {
-  margin: 0 auto; /* 间距交给 figure，避免双重留白 */
-  cursor: zoom-in;
-}
-.post-figure figcaption {
-  margin-top: var(--space-sm);
-  font-family: var(--font-serif);
-  font-size: var(--fs-xs);
-  color: var(--secondary);
-  letter-spacing: var(--ls-normal);
-  line-height: var(--lh-tight);
-}
 
 /* —— 灯箱 —— */
 .lightbox {
@@ -28,7 +10,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-2xl);
+  padding: 56px var(--space-lg);
   background: var(--overlay-bg);
   backdrop-filter: blur(4px);
   cursor: zoom-out;
@@ -37,16 +19,19 @@
   display: none;
 }
 .lightbox figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   max-width: 92vw;
   margin: 0;
-  text-align: center;
 }
 .lightbox img {
   max-width: 92vw;
-  max-height: 85vh;
+  max-height: calc(100vh - 160px);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-modal);
   background: var(--entry);
+  object-fit: contain;
 }
 .lightbox figcaption {
   margin-top: var(--space-md);
@@ -54,14 +39,16 @@
   font-family: var(--font-serif);
   font-size: var(--fs-sm);
   letter-spacing: var(--ls-normal);
+  text-align: center;
 }
-.lightbox-close {
-  position: absolute;
-  top: var(--space-lg);
-  right: var(--space-lg);
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+
+.lightbox-button {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.35);
   color: #ffffff;
@@ -71,10 +58,45 @@
   transition: background var(--transition-fast),
     transform var(--transition-fast);
 }
-.lightbox-close:hover {
+.lightbox-button:hover {
   background: var(--brand-accent);
+}
+
+.lightbox-close {
+  top: var(--space-lg);
+  right: var(--space-lg);
+}
+.lightbox-close:hover {
   transform: rotate(90deg);
 }
+.lightbox-prev {
+  top: 50%;
+  left: var(--space-lg);
+  transform: translateY(-50%);
+}
+.lightbox-next {
+  top: 50%;
+  right: var(--space-lg);
+  transform: translateY(-50%);
+}
+.lightbox-counter {
+  position: fixed;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  margin: 0;
+  color: #ffffff;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 44px;
+}
+
+@media (pointer: coarse) {
+  .lightbox-prev,
+  .lightbox-next {
+    display: none;
+  }
+}
+
 body.lightbox-open {
   overflow: hidden;
 }

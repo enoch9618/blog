@@ -1,0 +1,22 @@
+{{- /* Article metadata, items joined by a small middle dot (drawn in CSS). Nothing is written when every item is off. */ -}}
+{{- $article := site.Params.article | default dict }}
+{{- $date := not .Date.IsZero }}
+{{- $updated := and (not .Lastmod.IsZero) (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
+{{- $reading := ne $article.readingTime false }}
+{{- $words := ne $article.wordCount false }}
+{{- if or $date $updated $reading $words }}
+<p class="article-meta">
+  {{- if $date }}
+  <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format (T "dateLong") }}</time>
+  {{- end }}
+  {{- if $updated }}
+  <span>{{ T "updatedOn" (dict "Date" (.Lastmod | time.Format (T "dateLong"))) }}</span>
+  {{- end }}
+  {{- if $reading }}
+  <span>{{ T "readingTime" .ReadingTime }}</span>
+  {{- end }}
+  {{- if $words }}
+  <span>{{ T "wordCount" .WordCount }}</span>
+  {{- end }}
+</p>
+{{- end }}

@@ -1,0 +1,32 @@
+{{- /* gallery-item — 图集中的一张照片（必须嵌套在 gallery 内） */}}
+{{- if or (not .Parent) (ne .Parent.Name "gallery") }}{{ errorf "gallery-item 必须嵌套在 gallery 内：%s" .Position }}{{ end }}
+{{- .Parent.Store.Add "tiles" 1 }}
+{{- $src := .Get "src" }}{{ if not $src }}{{ errorf "gallery-item: src 不能为空：%s" .Position }}{{ end }}
+{{- $media := partial "resolve-media.html" (dict "page" .Page "src" $src "label" "gallery-item") }}
+{{- with .Get "width" }}{{ $media = merge $media (dict "width" (int .)) }}{{ end }}
+{{- with .Get "height" }}{{ $media = merge $media (dict "height" (int .)) }}{{ end }}
+{{- with .Get "ratio" }}
+  {{- if findRE `^\d+(\.\d+)?\s*/\s*\d+(\.\d+)?$` . }}
+    {{- $parts := split . "/" }}
+    {{- $media = merge $media (dict "width" (int (strings.TrimSpace (index $parts 0))) "height" (int (strings.TrimSpace (index $parts 1)))) }}
+  {{- else }}{{ errorf "gallery-item: ratio 格式应为 4/3：%s" $.Position }}{{ end }}
+{{- end }}
+{{- if not (and $media.width $media.height) }}
+  {{- errorf "gallery-item: 无法读取 %q 尺寸，请加 width/height 或 ratio：%s" $src .Position }}
+{{- end }}
+{{- $loading := .Get "loading" | default "lazy" }}
+{{- if not (in (slice "lazy" "eager") $loading) }}{{ $loading = "lazy" }}{{ end }}
+{{- $article := site.Params.article | default dict }}
+{{- $sizes := "(max-width: 44rem) 50vw, 22rem" }}
+{{- if eq (.Parent.Get "columns" | default "auto" | string) "1" }}{{ $sizes = "(max-width: 44rem) 100vw, 44rem" }}{{ end }}
+{{- partial "figure.html" (dict
+  "page" .Page
+  "media" $media
+  "alt" (.Get "alt" | default "")
+  "caption" (.Get "caption")
+  "link" (.Get "link")
+  "zoom" (ne ($article.imageViewer | default true) false)
+  "variant" "tile"
+  "loading" $loading
+  "sizes" $sizes
+) }}

@@ -1,0 +1,8 @@
+{{- /* details — 可折叠块（原生 <details>，无需 JS）；name 相同的块组成手风琴 */}}
+{{- $summary := .Get "summary" }}{{ if not $summary }}{{ errorf "details: summary 不能为空：%s" .Position }}{{ end }}
+{{- $open := false }}{{ if eq (lower (printf "%v" (.Get "open" | default "false"))) "true" }}{{ $open = true }}{{ end }}
+{{- $name := "" }}{{ with .Get "name" }}{{ $name = printf "details-%s" (substr (md5 (printf "%s|%s" $.Page.RelPermalink .)) 0 8) }}{{ end }}
+<details class="details {{- with .Get "class" }} {{ . }}{{ end }}"{{ with $name }} name="{{ . }}"{{ end }}{{ if $open }} open{{ end }}>
+  <summary class="details-summary">{{ $summary | .Page.RenderString }}</summary>
+  <div class="details-content">{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}</div>
+</details>

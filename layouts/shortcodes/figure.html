@@ -1,0 +1,19 @@
+{{- /* figure — 单图，带可选标题与图注（替代 Hugo 内置 figure） */}}
+{{- $src := .Get "src" }}{{ if not $src }}{{ errorf "figure: src 不能为空：%s" .Position }}{{ end }}
+{{- $media := partial "resolve-media.html" (dict "page" .Page "src" $src "label" "figure") }}
+{{- with .Get "width" }}{{ $media = merge $media (dict "width" (int .)) }}{{ end }}
+{{- with .Get "height" }}{{ $media = merge $media (dict "height" (int .)) }}{{ end }}
+{{- $article := site.Params.article | default dict }}
+{{- $zoom := .Get "zoom" | default (ne ($article.imageViewer | default true) false) }}
+{{- if eq (lower (printf "%v" $zoom)) "false" }}{{ $zoom = false }}{{ else }}{{ $zoom = true }}{{ end }}
+{{- partial "figure.html" (dict
+  "page" .Page
+  "media" $media
+  "alt" (.Get "alt" | default "")
+  "title" (.Get "title")
+  "caption" (.Get "caption")
+  "link" (.Get "link")
+  "align" (.Get "align")
+  "class" (.Get "class")
+  "zoom" $zoom
+) }}
