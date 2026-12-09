@@ -25,7 +25,7 @@ enableEmoji = true
   noClasses = false
 
 [params]
-  description = '这是我的个人博客'
+  description = '信仰与生活，经历和思考'
 
   [params.author]
     name = 'Enoch'
