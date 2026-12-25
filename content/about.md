@@ -3,6 +3,7 @@ title: "关于我"
 
 draft: false
 ---
+![](/images/enoch.jpg)
 ## 基本信息  
 我是 Enoch ，出生于江西南昌的90后。  
 
