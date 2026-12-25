@@ -30,7 +30,7 @@ enableEmoji = true
   [params.author]
     name = 'Enoch'
     avatar = 'images/avatar.jpg'
-    bio = '我的泉源都在你里面'
+    bio = '信仰与生活，经历和思考'
 
   [params.home]
     intro = true
